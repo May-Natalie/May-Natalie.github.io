@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of a statistics student and aspiring data scientist.">
+  <title>Portfolio — Data Scientist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0e11;--panel:#11161b;--panel2:#151c22;--text:#edf2f4;--muted:#9aa8b2;--line:#26313a;--accent:#8de0c0;--accent2:#b4f0da;--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 48px));margin:auto}
+    .nav-shell{position:sticky;top:0;z-index:20;background:rgba(11,14,17,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(141,224,192,.12)}
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font:500 14px var(--mono);letter-spacing:.04em;color:var(--accent)}.brand span{color:var(--muted)}
+    .nav-links{display:flex;align-items:center;gap:8px;list-style:none;margin:0;padding:0}.nav-links>li{position:relative}.nav-link{display:block;padding:10px 15px;border-radius:7px;color:var(--muted);font:13px var(--mono);transition:.2s}.nav-link:hover,.nav-link:focus-visible,.nav-link.active{color:var(--text);background:var(--panel2);outline:none}
+    .dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:230px;padding:8px;background:#12191f;border:1px solid var(--line);border-radius:10px;box-shadow:0 18px 45px #0008;opacity:0;visibility:hidden;transform:translateY(7px);transition:.18s;list-style:none}
+    .has-dropdown:hover .dropdown,.has-dropdown:focus-within .dropdown,.has-dropdown.open .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+    .dropdown a{display:block;padding:10px 12px;border-radius:6px;color:var(--muted);font-size:13px}.dropdown a:hover,.dropdown a:focus-visible{background:var(--panel2);color:var(--accent);outline:none}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:7px;padding:8px 10px;font:12px var(--mono)}
+    main{padding:0 0 90px}.hero{min-height:590px;display:flex;align-items:center;padding:95px 0 80px;position:relative}.hero:after{content:"";position:absolute;width:340px;height:340px;right:4%;top:18%;background:radial-gradient(circle,rgba(141,224,192,.09),transparent 68%);pointer-events:none}
+    .eyebrow{font:12px var(--mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin:0 0 24px}.eyebrow:before{content:"";display:inline-block;width:24px;height:1px;background:var(--accent);vertical-align:middle;margin-right:12px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.06;letter-spacing:-.055em;max-width:760px;margin:0 0 25px;font-weight:600}h1 .accent{color:var(--accent)}.intro{max-width:630px;color:var(--muted);font-size:17px;margin:0 0 32px}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;gap:10px;padding:12px 17px;border-radius:7px;border:1px solid var(--line);font:12px var(--mono);transition:.2s}.button.primary{background:var(--accent);border-color:var(--accent);color:#0b1712}.button:hover{transform:translateY(-2px);border-color:var(--accent)}
+    .meta{display:flex;gap:25px;margin-top:55px;color:var(--muted);font:11px var(--mono);flex-wrap:wrap}.meta span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 9px 1px 0}
+    section{padding:72px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.section-kicker{font:11px var(--mono);color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}h2{font-size:30px;letter-spacing:-.04em;margin:0}.section-note{color:var(--muted);font-size:13px}
+    .project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.project{padding:23px;background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:.2s;min-height:235px}.project:hover{transform:translateY(-4px);border-color:#527b6c}.project-top{display:flex;justify-content:space-between;color:var(--accent);font:11px var(--mono);margin-bottom:27px}.project h3{font-size:17px;margin:0 0 10px}.project p{font-size:13px;color:var(--muted);margin:0 0 20px}.tags{display:flex;gap:7px;flex-wrap:wrap}.tag{font:10px var(--mono);padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:#b7c4cb}
+    .project-detail{padding:8px 0 26px;scroll-margin-top:100px}.project-detail + .project-detail{border-top:1px solid var(--line);padding-top:34px;margin-top:18px}.project-detail h2{margin-bottom:14px}.project-detail .about-copy{margin-bottom:12px}.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px}.about-copy{color:var(--muted);max-width:620px}.about-copy p{margin-top:0}.skill-list{display:flex;flex-wrap:wrap;gap:8px;align-content:start}.skill{padding:8px 11px;background:var(--panel);border:1px solid var(--line);border-radius:5px;font:11px var(--mono);color:#c4d0d5}
+    footer{border-top:1px solid var(--line);padding:35px 0 45px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-title{font-size:15px;font-weight:600}.footer-sub{font-size:12px;color:var(--muted);margin-top:4px}.socials{display:flex;gap:10px}.socials a{font:11px var(--mono);color:var(--muted);padding:9px 12px;border:1px solid var(--line);border-radius:6px}.socials a:hover{color:var(--accent);border-color:var(--accent)}
+    .cursor{display:inline-block;width:2px;height:.9em;background:var(--accent);margin-left:5px;vertical-align:-.06em;animation:blink 1s steps(2,start) infinite}@keyframes blink{to{visibility:hidden}}
+    @media(max-width:760px){.wrap{width:min(100% - 36px,600px)}nav{height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;padding:12px 18px 18px;background:#0e1318;border-bottom:1px solid var(--line);align-items:stretch;flex-direction:column;gap:3px}.nav-links.show{display:flex}.nav-link{padding:12px}.dropdown{position:static;display:none;opacity:1;visibility:visible;transform:none;box-shadow:none;margin:2px 0 5px 12px;min-width:0}.has-dropdown.open .dropdown{display:block}.hero{min-height:0;padding:90px 0 65px}.hero:after{width:200px;height:200px;right:0;top:15%}.intro{font-size:15px}.project-grid{grid-template-columns:1fr}.project{min-height:0}.about-grid{grid-template-columns:1fr;gap:25px}.section-head{align-items:start;flex-direction:column}.meta{margin-top:38px}section{padding:58px 0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">DATA<span>/</span>NOTES</a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links">MENU ☰</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link active" href="#home">Home</a></li>
+        <li class="has-dropdown" id="projects-menu">
+          <a class="nav-link" href="#projects" aria-haspopup="true" aria-expanded="false">Projects&nbsp;⌄</a>
+          <ul class="dropdown" aria-label="Project pages">
+            <li><a href="#project-roc-page">01 / Home-field advantage</a></li>
+            <li><a href="#project-cooling-page">02 / Cooling the cloud</a></li>
+            <li><a href="#project-insurance-page">03 / Insurance costs</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+  <main>
+    <header class="hero wrap" id="home">
+      <div>
+        <p class="eyebrow">Statistics · Data science · Storytelling</p>
+        <h1>Turning complex data<br>into <span class="accent">clear insight.</span><span class="cursor"></span></h1>
+        <p class="intro">I’m a statistics student at Brigham Young University interested in using data to understand people, solve practical problems, and make better decisions. I enjoy the process of moving from a thoughtful question to a clear, evidence-based story.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">EXPLORE PROJECTS <span>↗</span></a>
+          <a class="button" href="mailto:hello@example.com">GET IN TOUCH <span>↗</span></a>
+        </div>
+        <div class="meta"><span>Based in Utah</span><span>Curious by nature</span><span>Open to opportunities</span></div>
+      </div>
+    </header>
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">Selected work / 01—03</p><h2>Projects</h2></div><div class="section-note">A few questions explored through data.</div></div>
+        <div class="project-grid">
+          <article class="project" id="project-roc-card">
+            <div class="project-top"><span>01 — SPORTS ANALYTICS</span><span>↗</span></div>
+            <h3>Does the ROC Make a Difference?</h3>
+            <p>Exploring whether home-field advantage is associated with BYU football outcomes using game-level data and statistical tests.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">Chi-square</span><span class="tag">Inference</span></div>
+          </article>
+          <article class="project" id="project-cooling-card">
+            <div class="project-top"><span>02 — ENERGY & TECHNOLOGY</span><span>↗</span></div>
+            <h3>Cooling the Cloud</h3>
+            <p>Investigating whether direct-to-chip liquid cooling can reduce data-center power usage effectiveness overhead.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">Regression</span><span class="tag">Visualization</span></div>
+          </article>
+          <article class="project" id="project-insurance-card">
+            <div class="project-top"><span>03 — APPLIED STATISTICS</span><span>↗</span></div>
+            <h3>Understanding Insurance Costs</h3>
+            <p>Modeling how age, BMI, smoking status, and other characteristics relate to annual medical insurance charges.</p>
+            <div class="tags"><span class="tag">R</span><span class="tag">Linear models</span><span class="tag">Interpretation</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="project-details" aria-label="Project detail pages">
+      <div class="wrap">
+        <article id="project-roc-page" class="project-detail">
+          <p class="section-kicker">Project 01 / Sports analytics</p><h2>Does the ROC Make a Difference?</h2>
+          <p class="about-copy">A statistical investigation of whether BYU football performs differently at home versus away. The analysis organizes game outcomes by location and result, then uses a chi-square test and confidence intervals to examine the evidence.</p>
+          <p class="section-note">Methods: data cleaning in R, contingency tables, chi-square inference, and proportion confidence intervals.</p>
+          <a class="button" href="#projects">BACK TO PROJECTS ↑</a>
+        </article>
+        <article id="project-cooling-page" class="project-detail">
+          <p class="section-kicker">Project 02 / Energy & technology</p><h2>Cooling the Cloud</h2>
+          <p class="about-copy">An applied research presentation exploring whether direct-to-chip liquid cooling can reduce data-center power usage effectiveness overhead, with an emphasis on modeling relationships and communicating the practical implications.</p>
+          <p class="section-note">Methods: exploratory analysis, regression, and data visualization.</p>
+          <a class="button" href="#projects">BACK TO PROJECTS ↑</a>
+        </article>
+        <article id="project-insurance-page" class="project-detail">
+          <p class="section-kicker">Project 03 / Applied statistics</p><h2>Understanding Insurance Costs</h2>
+          <p class="about-copy">A multiple linear regression analysis of individual medical insurance charges. Predictors include age, BMI, number of children, smoking status, and sex, with interpretation focused on estimated associations while holding other variables constant.</p>
+          <p class="section-note">Methods: data preparation, multiple regression, coefficient interpretation, and confidence intervals.</p>
+          <a class="button" href="#projects">BACK TO PROJECTS ↑</a>
+        </article>
+      </div>
+    </section>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div><p class="section-kicker">A little context / 02</p><h2>About</h2></div></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I’m building a foundation in statistical thinking, programming, and data communication. I’m especially drawn to projects where quantitative analysis connects with real-world questions about behavior, technology, and decision-making.</p>
+            <p>My approach is curious and collaborative: ask a useful question, understand the data, choose an appropriate method, and communicate what the results do—and do not—say.</p>
+          </div>
+          <div class="skill-list" aria-label="Skills and interests"><span class="skill">R / tidyverse</span><span class="skill">Statistical inference</span><span class="skill">Regression</span><span class="skill">Data visualization</span><span class="skill">Quarto</span><span class="skill">Research</span><span class="skill">Communication</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <div><div class="footer-title">Let’s connect.</div><div class="footer-sub">Have a question or an interesting dataset? I’d love to hear from you.</div></div>
+      <div class="socials"><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GITHUB ↗</a><a href="mailto:hello@example.com">EMAIL ↗</a></div>
+    </div>
+  </footer>
+  <script>
+    const toggle=document.querySelector('.menu-toggle');
+    const links=document.querySelector('.nav-links');
+    const menu=document.querySelector('#projects-menu');
+    const projectLink=menu.querySelector(':scope > a');
+    toggle.addEventListener('click',()=>{const open=links.classList.toggle('show');toggle.setAttribute('aria-expanded',String(open));});
+    projectLink.addEventListener('click',(event)=>{if(window.matchMedia('(max-width:760px)').matches){event.preventDefault();const open=menu.classList.toggle('open');projectLink.setAttribute('aria-expanded',String(open));}});
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{if(!a.parentElement.classList.contains('has-dropdown')||!window.matchMedia('(max-width:760px)').matches){links.classList.remove('show');toggle.setAttribute('aria-expanded','false');}}));
+    document.addEventListener('click',e=>{if(!menu.contains(e.target)){menu.classList.remove('open');projectLink.setAttribute('aria-expanded','false');}});
+  </script>
+</body>
+</html>
